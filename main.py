@@ -5,7 +5,7 @@ N=[]
 for i in range(32):
  R=i//4;T=i%4*2+R%2
  N.append(tuple(y*4+(x-(y&1))//2 if 0<=x<8 and 0<=y<8 else -1 for x,y in((T+1,R+1),(T-1,R+1),(T+1,R-1),(T-1,R-1))))
-K=12000
+K=10000
 T={}
 n=[0]
 class A(Exception):pass
