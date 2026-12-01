@@ -5,13 +5,13 @@ N=[]
 for i in range(32):
  R=i//4;T=i%4*2+R%2
  N.append(tuple(y*4+(x-(y&1))//2 if 0<=x<8 and 0<=y<8 else -1 for x,y in((T+1,R+1),(T-1,R+1),(T+1,R-1),(T-1,R-1))))
-K=10000
+K=13000
 T={}
 n=[0]
 class A(Exception):pass
 def J(s,p,v,P,C,o):
- for d in range(4):
-  if abs(p)!=2 and(d<2)!=(p>0):continue
+ w=p==2 or p==-2
+ for d in (0,1,2,3) if w else((0,1) if p>0 else(2,3)):
   m=N[s][d]
   if m<0:continue
   q=B[m]
@@ -36,8 +36,8 @@ def M(v):
  for i in range(32):
   p=B[i]
   if p*v<=0:continue
-  for d in range(4):
-   if abs(p)!=2 and(d<2)!=(p>0):continue
+  w=p==2 or p==-2
+  for d in (0,1,2,3) if w else((0,1) if p>0 else(2,3)):
    j=N[i][d]
    if j>=0 and not B[j]:m.append(((i,j),()))
  return m
@@ -60,7 +60,7 @@ def E(v):
    s+=100+6*r+c+(3 if r==0 else 0) if p==1 else(-100-6*(7-r)-c-(3 if r==7 else 0) if p==-1 else(200+c if p==2 else-200-c))
  return s*v
 def O(m):
- m.sort(key=lambda m:(-len(m[1]),-sum(abs(q) for s,q in m[1]),not(B[m[0][0]]==1 and m[0][-1]>>2==7 or B[m[0][0]]==-1 and m[0][-1]>>2==0)))
+ m.sort(key=lambda m:(-len(m[1]),not(B[m[0][0]]==1 and m[0][-1]>>2==7 or B[m[0][0]]==-1 and m[0][-1]>>2==0)))
 def S(d,a,b,v,y):
  n[0]+=1
  if n[0]>K:raise A
