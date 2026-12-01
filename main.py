@@ -5,7 +5,8 @@ N=[]
 for i in range(32):
  R=i//4;T=i%4*2+R%2
  N.append(tuple(y*4+(x-(y&1))//2 if 0<=x<8 and 0<=y<8 else -1 for x,y in((T+1,R+1),(T-1,R+1),(T+1,R-1),(T-1,R-1))))
-K=20000
+K=12000
+T={}
 n=[0]
 class A(Exception):pass
 def J(s,p,v,P,C,o):
@@ -76,12 +77,22 @@ def S(d,a,b,v,y):
    if s>=b:return b
    a=max(a,s)
   return a
+ k=(tuple(B),v);e=T.get(k);A0=a;B0=b
+ if e and e[0]>=d:
+  if e[2]==0:return e[1]
+  if e[2]==1:a=max(a,e[1])
+  else:b=min(b,e[1])
+  if a>=b:return e[1]
  O(m)
- t=-100000
+ t=-100000;g=m[0]
  for x in m:
   i=D(x);s=-S(d-1,-b,-a,-v,y+1);Y(x,i)
-  t=max(t,s);a=max(a,s)
+  if s>t:t,g=s,x
+  a=max(a,s)
   if a>=b:break
+ if abs(t)<99000:
+  if len(T)>200000:T.clear()
+  T[k]=(d,t,0 if A0<t<B0 else(1 if t>=B0 else 2),g)
  return t
 def C(v):
  m=M(v)
